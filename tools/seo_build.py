@@ -22,7 +22,8 @@ FB_URL   = "https://www.facebook.com/neo0935"
 IG_URL   = "https://www.instagram.com/neo_cch/"
 LINE_URL = "https://line.me/ti/p/@764wjefe"
 LI_URL   = "https://www.linkedin.com/in/neil-cheng-a27b06227/"
-SAMEAS = [LI_URL, FB_URL, IG_URL, LINE_URL]
+YT_URL   = "https://www.youtube.com/@IFAPDD"
+SAMEAS = [LI_URL, FB_URL, IG_URL, LINE_URL, YT_URL]
 
 _src = open(SRC_INDEX, encoding="utf-8").read()
 _m = re.search(r'([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})', _src)
@@ -80,11 +81,17 @@ ICON_LINE = ('<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.4c-5 0
              '.6.2l1.5 2V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.6zm3-2.1c.3 0 .5.2.5.5s-.2.5-.5.5h-1.3v.6h1.3c.3 0 .5.2.5.5s-.2.5'
              '-.5.5h-1.8c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5h1.8c.3 0 .5.2.5.5s-.2.5-.5.5h-1.3v.6h1.3z"/></svg>')
 
+ICON_YT = ('<svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8'
+           'C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 '
+           '1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15V9l5.2 '
+           '3-5.2 3z"/></svg>')
+
 def social_icons():
     items = [("LinkedIn", LI_URL, "#0A66C2", ICON_LI),
              ("Facebook", FB_URL, "#1877F2", ICON_FB),
              ("Instagram", IG_URL, "#E1306C", ICON_IG),
-             ("LINE", LINE_URL, "#06C755", ICON_LINE)]
+             ("LINE", LINE_URL, "#06C755", ICON_LINE),
+             ("YouTube", YT_URL, "#FF0000", ICON_YT)]
     out = ""
     for name, url, color, svg in items:
         out += (f'<a href="{url}" target="_blank" rel="noopener" aria-label="{name}" '
